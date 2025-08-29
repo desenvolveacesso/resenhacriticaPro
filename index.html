@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatador de Resenha Crítica ABNT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #27ae60;
+            --secondary-dark: #219653;
+            --danger: #e74c3c;
+            --danger-dark: #c0392b;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f7f9;
+            color: var(--dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .header h1 {
+            color: var(--dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            margin-bottom: 25px;
+            padding: 25px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-success {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: var(--secondary-dark);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-dark);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .preview-section {
+            margin-top: 40px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .preview-header h2 {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .preview-content {
+            padding: 30px;
+            background-color: white;
+            border: 1px solid #ddd;
+            min-height: 500px;
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            border-radius: var(--border-radius);
+        }
+
+        .abnt-format {
+            text-align: justify;
+            text-indent: 1.25cm;
+            margin-bottom: 0.5cm;
+        }
+
+        .abnt-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 2cm;
+        }
+
+        .abnt-data {
+            text-align: right;
+            margin-bottom: 2cm;
+        }
+
+        .abnt-reference {
+            text-indent: -1.25cm;
+            margin-left: 1.25cm;
+            margin-bottom: 0.5cm;
+        }
+
+        .abnt-quote {
+            margin-left: 4cm;
+            margin-right: 2cm;
+            font-style: italic;
+            margin-bottom: 0.5cm;
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .instructions ul {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-content {
+                padding: 20px;
+            }
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Tema escuro */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+                color: #f0f0f0;
+            }
+            
+            .container {
+                background-color: #2d2d2d;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            }
+            
+            .card {
+                background-color: #2d2d2d;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+            
+            .form-control {
+                background-color: #3d3d3d;
+                color: #f0f0f0;
+                border-color: #4d4d4d;
+            }
+            
+            .instructions {
+                background-color: #3d3d3d;
+            }
+            
+            .preview-content {
+                background-color: #2d2d2d;
+                border-color: #4d4d4d;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema de Formatação de Resenha Crítica ABNT</h1>
+            <p>Formate suas resenhas acadêmicas de acordo com as normas ABNT</p>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Instruções de Uso</h3>
+            <ul>
+                <li>Preencha todos os campos do formulário abaixo</li>
+                <li>Clique em "Visualizar Formatação" para gerar a resenha no padrão ABNT</li>
+                <li>Use "Baixar em Word" para salvar o documento em formato .docx</li>
+                <li>Use "Limpar Campos" para começar uma nova resenha</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-user-graduate"></i> Dados Acadêmicos</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="studentName">Nome do Aluno</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Digite seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="course">Curso</label>
+                    <input type="text" id="course" class="form-control" placeholder="Nome do curso">
+                </div>
+                <div class="form-group">
+                    <label for="professor">Professor</label>
+                    <input type="text" id="professor" class="form-control" placeholder="Nome do professor">
+                </div>
+                <div class="form-group">
+                    <label for="discipline">Disciplina</label>
+                    <input type="text" id="discipline" class="form-control" placeholder="Nome da disciplina">
+                </div>
+                <div class="form-group">
+                    <label for="dueDate">Data de Entrega</label>
+                    <input type="text" id="dueDate" class="form-control" placeholder="DD/MM/AAAA">
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-book"></i> Dados da Obra</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="bookTitle">Título da Obra</label>
+                    <input type="text" id="bookTitle" class="form-control" placeholder="Título do livro/resenha">
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Autor da Obra</label>
+                    <input type="text" id="bookAuthor" class="form-control" placeholder="Nome do autor">
+                </div>
+                <div class="form-group">
+                    <label for="bookEdition">Edição</label>
+                    <input type="text" id="bookEdition" class="form-control" placeholder="Ex: 31. ed.">
+                </div>
+                <div class="form-group">
+                    <label for="bookCity">Cidade</label>
+                    <input type="text" id="bookCity" class="form-control" placeholder="Cidade de publicação">
+                </div>
+                <div class="form-group">
+                    <label for="bookPublisher">Editora</label>
+                    <input type="text" id="bookPublisher" class="form-control" placeholder="Nome da editora">
+                </div>
+                <div class="form-group">
+                    <label for="bookYear">Ano</label>
+                    <input type="text" id="bookYear" class="form-control" placeholder="Ano de publicação">
+                </div>
+                <div class="form-group">
+                    <label for="bookPages">Páginas</label>
+                    <input type="text" id="bookPages" class="form-control" placeholder="Ex: 120 p.">
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-edit"></i> Conteúdo da Resenha</h2>
+            <div class="form-group">
+                <label for="resenhaContent">Texto da Resenha Crítica</label>
+                <textarea id="resenhaContent" class="form-control" placeholder="Digite o conteúdo completo da sua resenha crítica aqui..."></textarea>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button id="previewBtn" class="btn btn-primary"><i class="fas fa-eye"></i> Visualizar Formatação</button>
+            <button id="downloadBtn" class="btn btn-success"><i class="fas fa-download"></i> Baixar em Word</button>
+            <button id="clearBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Limpar Campos</button>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-header">
+                <h2>Pré-visualização - Formatação ABNT</h2>
+            </div>
+            <div id="preview" class="preview-content">
+                <p>A pré-visualização da sua resenha formatada aparecerá aqui.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const previewBtn = document.getElementById('previewBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const preview = document.getElementById('preview');
+            
+            previewBtn.addEventListener('click', generatePreview);
+            downloadBtn.addEventListener('click', downloadDocx);
+            clearBtn.addEventListener('click', clearFields);
+            
+            function generatePreview() {
+                // Obter valores dos campos
+                const studentName = document.getElementById('studentName').value || '[NOME DO ALUNO]';
+                const course = document.getElementById('course').value || '[CURSO]';
+                const professor = document.getElementById('professor').value || '[PROFESSOR]';
+                const discipline = document.getElementById('discipline').value || '[DISCIPLINA]';
+                const dueDate = document.getElementById('dueDate').value || '[DATA DE ENTREGA]';
+                
+                const bookTitle = document.getElementById('bookTitle').value || '[TÍTULO DA OBRA]';
+                const bookAuthor = document.getElementById('bookAuthor').value || '[AUTOR]';
+                const bookEdition = document.getElementById('bookEdition').value || '[EDIÇÃO]';
+                const bookCity = document.getElementById('bookCity').value || '[CIDADE]';
+                const bookPublisher = document.getElementById('bookPublisher').value || '[EDITORA]';
+                const bookYear = document.getElementById('bookYear').value || '[ANO]';
+                const bookPages = document.getElementById('bookPages').value || '[PÁGINAS]';
+                
+                const resenhaContent = document.getElementById('resenhaContent').value || '[CONTEÚDO DA RESENHA]';
+                
+                // Gerar HTML formatado
+                let formattedHTML = `
+                    <div class="abnt-title">RESENHA CRÍTICA: ${bookTitle.toUpperCase()}</div>
+                    
+                    <div class="abnt-data">
+                        <p>Aluno: ${studentName}</p>
+                        <p>Curso: ${course}</p>
+                        <p>Disciplina: ${discipline}</p>
+                        <p>Professor: ${professor}</p>
+                        <p>Data de entrega: ${dueDate}</p>
+                    </div>
+                    
+                    <div class="abnt-format">
+                        <p><strong>Referência bibliográfica:</strong><br>
+                        ${bookAuthor.toUpperCase()}. <strong>${bookTitle}</strong>. 
+                        ${bookEdition}. ${bookCity}: ${bookPublisher}, ${bookYear}. ${bookPages}.</p>
+                    </div>
+                `;
+                
+                // Processar o conteúdo da resenha (adicionar formatação ABNT a cada parágrafo)
+                const paragraphs = resenhaContent.split('\n\n');
+                
+                paragraphs.forEach(paragraph => {
+                    if (paragraph.trim() !== '') {
+                        // Verificar se é uma citação
+                        if (paragraph.includes('"') || paragraph.includes('“')) {
+                            formattedHTML += `<div class="abnt-quote">${paragraph}</div>`;
+                        } else {
+                            formattedHTML += `<div class="abnt-format">${paragraph}</div>`;
+                        }
+                    }
+                });
+                
+                // Adicionar referências sugeridas
+                formattedHTML += `
+                    <div class="abnt-format">
+                        <p><strong>Referências complementares sugeridas:</strong></p>
+                    </div>
+                    <div class="abnt-reference">GRECO, Rogério. <strong>Curso de Direito Penal: Parte Geral</strong>. 25. ed. Rio de Janeiro: Impetus, 2024.</div>
+                    <div class="abnt-reference">JESUS, Damásio E. de. <strong>Direito Penal: Parte Geral</strong>. 35. ed. São Paulo: Saraiva, 2023.</div>
+                `;
+                
+                preview.innerHTML = formattedHTML;
+                preview.classList.add('fade-in');
+                
+                // Remover a classe de animação após a conclusão para que possa ser reutilizada
+                setTimeout(() => {
+                    preview.classList.remove('fade-in');
+                }, 500);
+            }
+            
+            function downloadDocx() {
+                generatePreview();
+                
+                // Criar um HTML mais limpo para exportação
+                const exportHTML = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <style>
+                            body {
+                                font-family: 'Times New Roman', serif;
+                                line-height: 1.5;
+                                margin: 2.54cm;
+                                text-align: justify;
+                            }
+                            .abnt-format {
+                                text-align: justify;
+                                text-indent: 1.25cm;
+                                margin-bottom: 0.5cm;
+                                font-size: 12pt;
+                            }
+                            .abnt-title {
+                                text-align: center;
+                                font-weight: bold;
+                                font-size: 14pt;
+                                margin-bottom: 2cm;
+                            }
+                            .abnt-data {
+                                text-align: right;
+                                margin-bottom: 2cm;
+                                font-size: 12pt;
+                            }
+                            .abnt-reference {
+                                text-indent: -1.25cm;
+                                margin-left: 1.25cm;
+                                margin-bottom: 0.5cm;
+                                font-size: 12pt;
+                            }
+                            .abnt-quote {
+                                margin-left: 4cm;
+                                margin-right: 2cm;
+                                font-style: italic;
+                                margin-bottom: 0.5cm;
+                                font-size: 12pt;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        ${preview.innerHTML}
+                    </body>
+                    </html>
+                `;
+                
+                // Converter para Word
+                const blob = new Blob([exportHTML], { type: 'application/msword' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'resenha_critica_abnt.doc';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            
+            function clearFields() {
+                if (confirm('Tem certeza que deseja limpar todos os campos?')) {
+                    document.querySelectorAll('input, textarea').forEach(element => {
+                        element.value = '';
+                    });
+                    preview.innerHTML = '<p>A pré-visualização da sua resenha formatada aparecerá aqui.</p>';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
